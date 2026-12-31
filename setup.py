@@ -1,6 +1,16 @@
 """Build the same six translation units as the CMake static library."""
 import os
+import sys
+import sysconfig
 from pathlib import Path
+
+# Some universal2 Python builds default to 10.9, before aligned new/delete.
+# Keep targets chosen by newer SDKs and advertise the same floor to wheel.
+if sys.platform == "darwin":
+    target = (os.environ.get("MACOSX_DEPLOYMENT_TARGET")
+              or sysconfig.get_config_var("MACOSX_DEPLOYMENT_TARGET") or "0")
+    if tuple(int(x) for x in target.split(".")[:2]) < (10, 13):
+        os.environ["MACOSX_DEPLOYMENT_TARGET"] = "10.13"
 
 from setuptools import Extension, setup
 from setuptools.command.build_ext import build_ext

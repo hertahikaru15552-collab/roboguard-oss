@@ -19,6 +19,11 @@ ctest --test-dir out/release --output-on-failure
 bash scripts/benchmark.sh out/release/roboguard_bench out/timing.csv
 ```
 
+The macOS extension uses C++ aligned allocation. The build sets a deployment
+target of at least 10.13, and retains newer Python or SDK defaults. Set
+MACOSX_DEPLOYMENT_TARGET before building if your target requires a higher
+version. Your Python, architecture and dependencies can require newer macOS.
+
 Use a virtual environment and a compiler with C++20 support. The project has a
 setuptools PEP 517 backend. It requests pybind11 during wheel builds and uses no
 global install hooks.
