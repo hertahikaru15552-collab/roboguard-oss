@@ -1,0 +1,6 @@
+seed=314159 frames=2000 axis_values=7432 cases=500/500/500/500
+normal max_abs_error_Nm=3.73034936e-13
+boundary max_abs_error_Nm=8.41368641e-13
+conflict max_abs_error_Nm=7.10542736e-15
+extreme max_abs_error_Nm=3.42879516e-09
+global_max_abs_error_Nm=3.42879516e-09 tolerance_Nm=1e-6

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.gif binary
+*.mp4 binary
+*.wasm binary
+playground/assets/roboguard.js linguist-generated=true
+playground/assets/archive.js linguist-generated=true
+media/RoboGuard.html linguist-generated=true

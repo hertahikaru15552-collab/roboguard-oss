@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "physical_scope": "Relative command torque spectrum assuming common geometry, material and load path. Absolute stress and service life require additional measurements.",
+    "exponents": {
+      "3": 3.0,
+      "10/3": 3.3333333333333335
+    },
+    "formula": "sum(n*(range/2)^p)_case / sum(n*(range/2)^p)_baseline",
+    "tau_max_Nm": [
+      8.0,
+      6.0
+    ],
+    "joint_order": [
+      "joint_0",
+      "joint_1"
+    ],
+    "history": "open segments split at disabled frames and sampling gaps",
+    "rms": "dt-weighted mean square over enabled frames; equal joint weights",
+    "saturation": "abs(tau_safe) >= (1-1e-12)*tau_max; machine = any joint",
+    "shock": "absolute recorded dtau_dt; sample P99, linear interpolation, pooled axes",
+    "machine_damage": "ratio of summed joint damage proxies, common axis order assumed",
+    "zero_baseline_or_empty_case": "undefined D_rel is JSON null"
+  },
+  "case": {
+    "source": "fault.npy",
+    "frames": 1000,
+    "enabled_frames": 973,
+    "enabled_segments": 2,
+    "enabled_seconds": 0.9730000000000003,
+    "joints": [
+      {
+        "peak_abs_tau_Nm": 5.499995768836245,
+        "rms_tau_Nm": 3.6060483516460615,
+        "max_abs_dtau_Nm_s": 800.0,
+        "p99_abs_dtau_Nm_s": 799.9999999999998,
+        "saturation_ms": 0.0,
+        "damage_sum": {
+          "3": 600.4599029136521,
+          "10/3": 1034.456452935557
+        },
+        "axis": 0,
+        "name": "joint_0",
+        "cycle_count": 6.0,
+        "D_rel": {
+          "3": 0.7554444980900396,
+          "10/3": 0.7421785174617694
+        }
+      },
+      {
+        "peak_abs_tau_Nm": 1.9999999996626892,
+        "rms_tau_Nm": 1.312660855750318,
+        "max_abs_dtau_Nm_s": 600.0,
+        "p99_abs_dtau_Nm_s": 405.5463530534614,
+        "saturation_ms": 0.0,
+        "damage_sum": {
+          "3": 45.39492458629376,
+          "10/3": 56.35779742784416
+        },
+        "axis": 1,
+        "name": "joint_1",
+        "cycle_count": 8.5,
+        "D_rel": {
+          "3": 0.8754481944439587,
+          "10/3": 0.8652411591345339
+        }
+      }
+    ],
+    "machine": {
+      "peak_abs_tau_Nm": 5.499995768836245,
+      "rms_tau_Nm": 2.713545949180558,
+      "max_abs_dtau_Nm_s": 800.0,
+      "p99_abs_dtau_Nm_s": 599.9999999999999,
+      "saturation_ms": 0.0,
+      "damage_sum": {
+        "3": 645.8548274999458,
+        "10/3": 1090.8142503634012
+      },
+      "cycle_count": 14.5,
+      "D_rel": {
+        "3": 0.7627937594479213,
+        "10/3": 0.7476727090601352
+      }
+    }
+  },
+  "baseline": {
+    "source": "nominal.npy",
+    "frames": 1000,
+    "enabled_frames": 999,
+    "enabled_segments": 1,
+    "enabled_seconds": 0.9990000000000003,
+    "joints": [
+      {
+        "peak_abs_tau_Nm": 5.499995768836245,
+        "rms_tau_Nm": 3.862378163427929,
+        "max_abs_dtau_Nm_s": 175.99243750544042,
+        "p99_abs_dtau_Nm_s": 175.9700475664873,
+        "saturation_ms": 0.0,
+        "damage_sum": {
+          "3": 794.843174358634,
+          "10/3": 1393.810826636926
+        },
+        "axis": 0,
+        "name": "joint_0",
+        "cycle_count": 5.5
+      },
+      {
+        "peak_abs_tau_Nm": 1.9999999996626892,
+        "rms_tau_Nm": 1.4081392637731904,
+        "max_abs_dtau_Nm_s": 83.99311608468365,
+        "p99_abs_dtau_Nm_s": 83.98708941929478,
+        "saturation_ms": 0.0,
+        "damage_sum": {
+          "3": 51.85335337304153,
+          "10/3": 65.13536351439477
+        },
+        "axis": 1,
+        "name": "joint_1",
+        "cycle_count": 7.0
+      }
+    ],
+    "machine": {
+      "peak_abs_tau_Nm": 5.499995768836245,
+      "rms_tau_Nm": 2.9069590007002684,
+      "max_abs_dtau_Nm_s": 175.99243750544042,
+      "p99_abs_dtau_Nm_s": 175.90696766323794,
+      "saturation_ms": 0.0,
+      "damage_sum": {
+        "3": 846.6965277316755,
+        "10/3": 1458.946190151321
+      },
+      "cycle_count": 12.5
+    }
+  }
+}

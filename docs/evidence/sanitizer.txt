@@ -1,0 +1,1 @@
+seed=783112 pipeline_frames=30000 spsc_messages=100000 checks=passed

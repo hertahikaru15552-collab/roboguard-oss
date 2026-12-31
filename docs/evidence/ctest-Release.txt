@@ -1,0 +1,5 @@
+29: steps=10000 dof=32 new_calls=0 malloc_family_calls=0 eigen_malloc_allowed=0
+30: hocbf=1 barriers=16 converged_frames=10000 steps=10000 dof=32 new_calls=0 malloc_family_calls=0 eigen_malloc_allowed=0
+31: validation=valid+invalid new_calls=0 malloc_family_calls=0
+35: independent steps=10000 allocation_calls=0 positive_control=3
+100% tests passed, 0 tests failed out of 35

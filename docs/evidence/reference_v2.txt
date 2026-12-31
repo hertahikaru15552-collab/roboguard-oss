@@ -1,0 +1,5 @@
+random: frames=500 max_abs_error_Nm=4.65609773e-11
+boundary: frames=500 max_abs_error_Nm=8.49098569e-12
+slew_conflict: frames=500 max_abs_error_Nm=7.10542736e-15
+16_rows_ill_conditioned: frames=500 max_abs_error_Nm=5.39324141e-11
+seed=602029 frames=2000 max_abs_error_Nm=5.39324141e-11 oracle_max_KKT=6.39806785e-09 max_iterations=40

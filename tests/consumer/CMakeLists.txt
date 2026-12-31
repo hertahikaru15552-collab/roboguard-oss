@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.20)
+project(RoboGuardClient LANGUAGES CXX)
+
+if(ROBOGUARD_SOURCE)
+    include(FetchContent)
+    FetchContent_Declare(RoboGuard SOURCE_DIR "${ROBOGUARD_SOURCE}")
+    FetchContent_MakeAvailable(RoboGuard)
+else()
+    find_package(RoboGuard 1 CONFIG REQUIRED)
+endif()
+add_executable(controller main.cpp)
+target_link_libraries(controller PRIVATE RoboGuard::core)

@@ -1,0 +1,81 @@
+{
+  "UR5e": {
+    "pairs": 26,
+    "peak_medians": [
+      31288.985232284427,
+      8000.0
+    ],
+    "paired_reduction_pct": 72.88552254823344,
+    "hazard_labels": [
+      "FAIL_TORQUE_SPIKE",
+      "FAIL_LIMIT_HIT"
+    ],
+    "hazard_counts": [
+      12,
+      0
+    ],
+    "hazard_breakdown": {
+      "FAIL_TORQUE_SPIKE": [
+        10,
+        0
+      ],
+      "FAIL_LIMIT_HIT": [
+        2,
+        0
+      ]
+    },
+    "pass_to_degraded": 4
+  },
+  "Go2": {
+    "pairs": 32,
+    "peak_medians": [
+      21479.775835284956,
+      3400.0
+    ],
+    "paired_reduction_pct": 84.04262383693522,
+    "hazard_labels": [
+      "FALL"
+    ],
+    "hazard_counts": [
+      4,
+      4
+    ],
+    "hazard_breakdown": {
+      "FALL": [
+        4,
+        4
+      ]
+    },
+    "pass_to_degraded": 12,
+    "max_D3": [
+      66.97269188898655,
+      3.5129408798169086
+    ],
+    "max_D3_cases": [
+      "extreme",
+      "delay_16"
+    ]
+  },
+  "G1": {
+    "pairs": 30,
+    "peak_medians": [
+      45967.00043277305,
+      40160.00000000001
+    ],
+    "paired_reduction_pct": 15.969120498772842,
+    "hazard_labels": [
+      "FALL"
+    ],
+    "hazard_counts": [
+      4,
+      4
+    ],
+    "hazard_breakdown": {
+      "FALL": [
+        4,
+        4
+      ]
+    },
+    "pass_to_degraded": 14
+  }
+}

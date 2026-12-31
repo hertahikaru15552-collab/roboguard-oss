@@ -1,0 +1,108 @@
+{
+  "frames": 3072,
+  "axis_samples": 41984,
+  "discrete_fields_per_frame": 11,
+  "native_vs_wasm": {
+    "max_abs_error": 0,
+    "max_torque_error_Nm": 0
+  },
+  "native_vs_original": {
+    "max_abs_error": 0,
+    "max_torque_error_Nm": 0
+  },
+  "profiles": [
+    {
+      "dof": 1,
+      "hocbf": 0,
+      "rows": 0,
+      "group": 0,
+      "converged": 0,
+      "states": {
+        "INIT": 0,
+        "IDLE": 10,
+        "ACTIVE": 346,
+        "DEGRADED": 82,
+        "SAFE_DAMPING": 34,
+        "ESTOP": 40
+      }
+    },
+    {
+      "dof": 2,
+      "hocbf": 1,
+      "rows": 0,
+      "group": 0,
+      "converged": 462,
+      "states": {
+        "INIT": 0,
+        "IDLE": 10,
+        "ACTIVE": 339,
+        "DEGRADED": 89,
+        "SAFE_DAMPING": 34,
+        "ESTOP": 40
+      }
+    },
+    {
+      "dof": 6,
+      "hocbf": 1,
+      "rows": 3,
+      "group": 0,
+      "converged": 462,
+      "states": {
+        "INIT": 0,
+        "IDLE": 10,
+        "ACTIVE": 325,
+        "DEGRADED": 103,
+        "SAFE_DAMPING": 34,
+        "ESTOP": 40
+      }
+    },
+    {
+      "dof": 12,
+      "hocbf": 0,
+      "rows": 0,
+      "group": 1,
+      "converged": 0,
+      "states": {
+        "INIT": 0,
+        "IDLE": 13,
+        "ACTIVE": 300,
+        "DEGRADED": 125,
+        "SAFE_DAMPING": 34,
+        "ESTOP": 40
+      }
+    },
+    {
+      "dof": 29,
+      "hocbf": 1,
+      "rows": 8,
+      "group": 0,
+      "converged": 459,
+      "states": {
+        "INIT": 0,
+        "IDLE": 13,
+        "ACTIVE": 300,
+        "DEGRADED": 125,
+        "SAFE_DAMPING": 34,
+        "ESTOP": 40
+      }
+    },
+    {
+      "dof": 32,
+      "hocbf": 1,
+      "rows": 16,
+      "group": 1,
+      "converged": 459,
+      "states": {
+        "INIT": 0,
+        "IDLE": 13,
+        "ACTIVE": 300,
+        "DEGRADED": 125,
+        "SAFE_DAMPING": 34,
+        "ESTOP": 40
+      }
+    }
+  ],
+  "input_sha256": "f332e45d0fefd2972bdedb88898447c3ed9b8e38eb4dbcd56bb7b5bf856615cc",
+  "original_output_sha256": "a4eb11f6aa14aa7c19b7be6a391bd975959948c250dacf52cac94c7333c65b9a",
+  "wasm_sha256": "c605f37a611bf16560105fc1a7ce587535676e3818f443148c91fa39c153164a"
+}

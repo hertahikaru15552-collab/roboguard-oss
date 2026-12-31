@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "rg_build"
+backend-path = ["packaging"]
+
+[project]
+name = "roboguard"
+version = "1.0.0rc2"
+description = "Fixed-capacity C++20 torque guardrails for robot control loops"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "notices/pybind11.txt"]
+dependencies = ["numpy>=1.22", "PyYAML>=6.0"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C++",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "scipy>=1.9"]
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+packages = ["roboguard"]
+include-package-data = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+addopts = "-ra --strict-markers"

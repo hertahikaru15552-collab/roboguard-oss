@@ -1,0 +1,54 @@
+name: Publish reviewed playground
+
+# Manual dispatch only. Packaging has read access, deployment has no checkout.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: roboguard-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate committed archive and portable copy
+        run: |
+          python3 -B scripts/archive.py
+          python3 -B scripts/standalone.py --check
+      - name: Stage the static playground and notices
+        shell: bash
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/roboguard-site"
+          mkdir -p "$site/docs/evidence"
+          cp -R playground/. "$site/"
+          cp -R LICENSE THIRD_PARTY_LICENSES.md notices "$site/"
+          cp docs/evidence/archive.csv "$site/docs/evidence/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/roboguard-site
+
+  deploy:
+    needs: package
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy the reviewed artifact
+        id: publish
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,249 @@
+{
+  "chromium": "159.0.8154.113",
+  "playwright": "1.62.1",
+  "clipboard": "captured writeText payloads in an isolated test page",
+  "results": [
+    {
+      "protocol": "file",
+      "width": 1920,
+      "height": 1080,
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
+      "localRequests": 16,
+      "externalRequests": 0,
+      "errorsAndWarnings": 0,
+      "recomputeTests": 11,
+      "minimumObservedWasmStepsPerChange": 1826,
+      "archivedCells": {
+        "UR5e": 104,
+        "Go2": 128,
+        "G1": 120
+      },
+      "jointStopAndEstopBadge": true,
+      "cautionStates": [
+        "E-stop",
+        "No travel"
+      ],
+      "faultRemovalPreservesTime": true,
+      "generatorColumns": 2,
+      "generatedHocbf": [
+        true,
+        false
+      ]
+    },
+    {
+      "protocol": "file",
+      "width": 1366,
+      "height": 768,
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
+      "localRequests": 16,
+      "externalRequests": 0,
+      "errorsAndWarnings": 0,
+      "recomputeTests": 11,
+      "minimumObservedWasmStepsPerChange": 1826,
+      "archivedCells": {
+        "UR5e": 104,
+        "Go2": 128,
+        "G1": 120
+      },
+      "jointStopAndEstopBadge": true,
+      "cautionStates": [
+        "E-stop",
+        "No travel"
+      ],
+      "faultRemovalPreservesTime": true,
+      "generatorColumns": 2,
+      "generatedHocbf": [
+        true,
+        false
+      ]
+    },
+    {
+      "protocol": "file",
+      "width": 390,
+      "height": 844,
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
+      "localRequests": 16,
+      "externalRequests": 0,
+      "errorsAndWarnings": 0,
+      "recomputeTests": 11,
+      "minimumObservedWasmStepsPerChange": 1826,
+      "archivedCells": {
+        "UR5e": 104,
+        "Go2": 128,
+        "G1": 120
+      },
+      "jointStopAndEstopBadge": true,
+      "cautionStates": [
+        "E-stop",
+        "No travel"
+      ],
+      "faultRemovalPreservesTime": true,
+      "generatorColumns": 2,
+      "generatedHocbf": [
+        true,
+        false
+      ]
+    },
+    {
+      "protocol": "loopback",
+      "width": 1920,
+      "height": 1080,
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
+      "localRequests": 16,
+      "externalRequests": 0,
+      "errorsAndWarnings": 0,
+      "recomputeTests": 11,
+      "minimumObservedWasmStepsPerChange": 1826,
+      "archivedCells": {
+        "UR5e": 104,
+        "Go2": 128,
+        "G1": 120
+      },
+      "jointStopAndEstopBadge": true,
+      "cautionStates": [
+        "E-stop",
+        "No travel"
+      ],
+      "faultRemovalPreservesTime": true,
+      "generatorColumns": 2,
+      "generatedHocbf": [
+        true,
+        false
+      ]
+    },
+    {
+      "protocol": "loopback",
+      "width": 1366,
+      "height": 768,
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
+      "localRequests": 16,
+      "externalRequests": 0,
+      "errorsAndWarnings": 0,
+      "recomputeTests": 11,
+      "minimumObservedWasmStepsPerChange": 1826,
+      "archivedCells": {
+        "UR5e": 104,
+        "Go2": 128,
+        "G1": 120
+      },
+      "jointStopAndEstopBadge": true,
+      "cautionStates": [
+        "E-stop",
+        "No travel"
+      ],
+      "faultRemovalPreservesTime": true,
+      "generatorColumns": 2,
+      "generatedHocbf": [
+        true,
+        false
+      ]
+    },
+    {
+      "protocol": "loopback",
+      "width": 390,
+      "height": 844,
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
+      "localRequests": 16,
+      "externalRequests": 0,
+      "errorsAndWarnings": 0,
+      "recomputeTests": 11,
+      "minimumObservedWasmStepsPerChange": 1826,
+      "archivedCells": {
+        "UR5e": 104,
+        "Go2": 128,
+        "G1": 120
+      },
+      "jointStopAndEstopBadge": true,
+      "cautionStates": [
+        "E-stop",
+        "No travel"
+      ],
+      "faultRemovalPreservesTime": true,
+      "generatorColumns": 2,
+      "generatedHocbf": [
+        true,
+        false
+      ]
+    }
+  ],
+  "standalone": [
+    {
+      "protocol": "file",
+      "width": 1920,
+      "height": 1080,
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
+      "localRequests": 1,
+      "externalRequests": 0,
+      "errorsAndWarnings": 0,
+      "recomputeTests": 11,
+      "minimumObservedWasmStepsPerChange": 1826,
+      "archivedCells": {
+        "UR5e": 104,
+        "Go2": 128,
+        "G1": 120
+      },
+      "jointStopAndEstopBadge": true,
+      "cautionStates": [
+        "E-stop",
+        "No travel"
+      ],
+      "faultRemovalPreservesTime": true,
+      "generatorColumns": 2,
+      "generatedHocbf": [
+        true,
+        false
+      ]
+    },
+    {
+      "protocol": "file",
+      "width": 390,
+      "height": 844,
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
+      "localRequests": 1,
+      "externalRequests": 0,
+      "errorsAndWarnings": 0,
+      "recomputeTests": 11,
+      "minimumObservedWasmStepsPerChange": 1826,
+      "archivedCells": {
+        "UR5e": 104,
+        "Go2": 128,
+        "G1": 120
+      },
+      "jointStopAndEstopBadge": true,
+      "cautionStates": [
+        "E-stop",
+        "No travel"
+      ],
+      "faultRemovalPreservesTime": true,
+      "generatorColumns": 2,
+      "generatedHocbf": [
+        true,
+        false
+      ]
+    }
+  ]
+}

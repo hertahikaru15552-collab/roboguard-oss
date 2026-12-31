@@ -1,0 +1,55 @@
+{
+  "rc1": {
+    "version": "1.0.0rc1",
+    "core_bytes": 77032,
+    "core_sha256": "2b42abae7d280e7a63734100cef228540978548e1642c911a44e057835287c40",
+    "portable_bytes": 342491,
+    "portable_sha256": "8cb31b64a926a346bebae7931c15722e62f11dd3e85884215671edd7ed5f2c50",
+    "ctest_per_build": 31,
+    "pytest": 57
+  },
+  "rc2": {
+    "version": "1.0.0rc2",
+    "core_bytes": 23251,
+    "core_sha256": "c605f37a611bf16560105fc1a7ce587535676e3818f443148c91fa39c153164a",
+    "portable_bytes": 225099,
+    "portable_sha256": "2f828ba89def801f5bef2ff9a3ea2e80f12df64c05be1fded2a4df0fffc5a615",
+    "ctest_per_build": 35,
+    "pytest": 58
+  },
+  "binaryen_validation_with_eh_disabled": {
+    "rc1": "rejected: try requires exception handling",
+    "rc2": "passed"
+  },
+  "linker_archive_inputs": [
+    "libc++-noexcept.a",
+    "libc++abi-noexcept.a",
+    "libc.a",
+    "libc_optz.a",
+    "libcompiler_rt.a",
+    "libemmalloc.a",
+    "libnoexit.a",
+    "libstandalonewasm-nocatch.a",
+    "libstubs.a"
+  ],
+  "unchanged_sha256": {
+    "cpp/src/guardrail_pipeline.cpp": "f163f74f08baea8c5023c436ba3cdc271449f3f10f7deb0bf92b6564ab0ed7ff",
+    "cpp/src/hocbf_qp.cpp": "9f48d80cdf3718d41eeaea4eb462dd1b62639a9a144773d49061c78b5b1d62bc",
+    "cpp/src/safety_filter.cpp": "2bb0bb361dcf1bab205abfd282b60317b55a75ca8c11bcd9b67bf829d533d569",
+    "cpp/src/projection_axis.hpp": "59b713378c0ae9516f6ca8c89f5ca3dddf713c3ff0b707ee95d06b55900f52e7",
+    "cpp/src/fsm.cpp": "005ed7e3d0156f064d9ec5f707860a936333fe1dca8af4117b23b79a4849b6d3",
+    "cpp/src/watchdog.cpp": "20bcf151c6ae388082e9fc58149ff8fee258c464743fc81e02423d5bdf2c4203",
+    "cpp/bench/bench.cpp": "35d0aee9ea9e3ba490ba53fdd2f4ef170d4b353829486c13920419c05f350492",
+    "playground/physics.js": "ef1499c244aa4651b3e58ac548ba0065c4eeb24c426aa1388c9bd829be9763ee",
+    "docs/evidence/archive.csv": "c13b021aefadf89a87ffcdc6536f8e002c06f75cc864d25d9bdba147e0fa884d"
+  },
+  "reference_baselines": {
+    "rc1_sha256": "a486c0763e362196911fa8ffc6cc2addd9ef12c5b12d69fb874887956964d8e8",
+    "rc2_sha256": "ec396d7fbf35062fdb191f3b362de4beee6c36b7c706db4d2b3a1d3ea52a401c",
+    "later_ctimes_before_rc2_started": [
+      ".git",
+      ".git/index"
+    ],
+    "matching_key_file_hashes": 33
+  }
+}

@@ -1,0 +1,94 @@
+name: RoboGuard CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Provision the disposable runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build libeigen3-dev libgtest-dev ffmpeg
+          python -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/wheels" \
+            'setuptools>=77' 'pybind11>=2.13.6' 'numpy>=1.22' 'PyYAML>=6' 'pytest>=7' 'scipy>=1.9'
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          git clone --depth 1 --branch 4.0.23 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install 4.0.23
+          "$RUNNER_TEMP/emsdk/emsdk" activate 4.0.23
+      - name: Verify without registries or historical assets
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          export PIP_FIND_LINKS="$RUNNER_TEMP/wheels"
+          bash scripts/verify_release.sh
+
+  client:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build a downstream C++20 application
+        run: |
+          cmake -S tests/consumer -B client-build -DROBOGUARD_SOURCE:PATH="${{ github.workspace }}" -DCMAKE_BUILD_TYPE=Release
+          cmake --build client-build --config Release
+      - name: Run client
+        if: runner.os != 'Windows'
+        run: ./client-build/controller
+      - name: Run Windows client
+        if: runner.os == 'Windows'
+        run: ./client-build/Release/controller.exe
+
+  python-cross-platform:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install from the checkout with standard pip resolution
+        run: python -m pip install '.[test]'
+      - name: Check Python package
+        run: |
+          python -m pip check
+          python -m pytest -q -p no:cacheprovider
+      - name: Run all standalone examples
+        run: |
+          python examples/01_quickstart_5lines.py
+          python examples/02_delayed_arm_rescue.py
+          python examples/03_mujoco_or_generic_adapter_template.py

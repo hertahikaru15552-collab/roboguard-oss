@@ -1,0 +1,149 @@
+RoboGuard 1.0.0rc2 / clean offline verification with historical reference
+2026-12-27 UTC. The temporary plot directory and cold SDK cache path were removed.
+The five timing batches in this transcript are in bench-recheck.csv.
+The 15 main batches and 15 media build batches have separate CSVs.
+
+[reference] Recording all entries, including untracked data and Git metadata
+Reference inventory {"entries": 33718, "files": 29156, "directories": 4537, "symlinks": 25, "sha256": "ec396d7fbf35062fdb191f3b362de4beee6c36b7c706db4d2b3a1d3ea52a401c"}
+[1/7] Native tests and two independent downstream CMake clients
+29: steps=10000 dof=32 new_calls=0 malloc_family_calls=0 eigen_malloc_allowed=0
+30: hocbf=1 barriers=16 converged_frames=10000 steps=10000 dof=32 new_calls=0 malloc_family_calls=0 eigen_malloc_allowed=0
+31: validation=valid+invalid new_calls=0 malloc_family_calls=0
+35: independent steps=10000 allocation_calls=0 positive_control=3
+100% tests passed, 0 tests failed out of 35
+Frame parity 3072 frames, 41984 axis samples
+Native vs WASM { max_abs_error: 0, max_torque_error_Nm: 0 }
+Native vs original { max_abs_error: 0, max_torque_error_Nm: 0 }
+29: steps=10000 dof=32 new_calls=0 malloc_family_calls=0 eigen_malloc_allowed=0
+30: hocbf=1 barriers=16 converged_frames=10000 steps=10000 dof=32 new_calls=0 malloc_family_calls=0 eigen_malloc_allowed=0
+31: validation=valid+invalid new_calls=0 malloc_family_calls=0
+35: independent steps=10000 allocation_calls=0 positive_control=3
+100% tests passed, 0 tests failed out of 35
+Frame parity 3072 frames, 41984 axis samples
+Native vs WASM { max_abs_error: 0, max_torque_error_Nm: 0 }
+Native vs original { max_abs_error: 0, max_torque_error_Nm: 0 }
+RoboGuard::core linked and limited the first active tick.
+RoboGuard::core linked and limited the first active tick.
+[2/7] Five complete benchmark batches
+Release 29 DoF, 16 rows: {'barriers': '16', 'mean_iterations': '2.288', 'relaxed_frames': '99294', 'dof': '29', 'steps': '100000', 'p50_us': '3.185', 'p95_us': '9.255', 'p99_us': '21.074', 'p99_9_us': '73.853'}
+Release 29 DoF, 16 rows: {'barriers': '16', 'mean_iterations': '2.288', 'relaxed_frames': '99294', 'dof': '29', 'steps': '100000', 'p50_us': '3.185', 'p95_us': '9.329', 'p99_us': '22.025', 'p99_9_us': '71.239'}
+Release 29 DoF, 16 rows: {'barriers': '16', 'mean_iterations': '2.288', 'relaxed_frames': '99294', 'dof': '29', 'steps': '100000', 'p50_us': '3.173', 'p95_us': '9.187', 'p99_us': '20.401', 'p99_9_us': '65.218'}
+Release 29 DoF, 16 rows: {'barriers': '16', 'mean_iterations': '2.288', 'relaxed_frames': '99294', 'dof': '29', 'steps': '100000', 'p50_us': '3.180', 'p95_us': '9.198', 'p99_us': '19.893', 'p99_9_us': '64.027'}
+Release 29 DoF, 16 rows: {'barriers': '16', 'mean_iterations': '2.288', 'relaxed_frames': '99294', 'dof': '29', 'steps': '100000', 'p50_us': '3.211', 'p95_us': '9.430', 'p99_us': '21.713', 'p99_9_us': '69.794'}
+29 axes, 16 rows, 5 P99 values (us) [21.074, 22.025, 20.401, 19.893, 21.713] median 21.074
+[3/7] Fresh venv, PEP 517 build, independent SciPy oracles and examples
+No broken requirements found.
+Imported installed RoboGuard 1.0.0rc2
+..........................................................               [100%]
+58 passed in 0.25s
+seed=314159 frames=2000 axis_values=7432 cases=500/500/500/500
+normal max_abs_error_Nm=3.73034936e-13
+boundary max_abs_error_Nm=8.41368641e-13
+conflict max_abs_error_Nm=7.10542736e-15
+extreme max_abs_error_Nm=3.42879516e-09
+global_max_abs_error_Nm=3.42879516e-09 tolerance_Nm=1e-6
+random: frames=500 max_abs_error_Nm=4.65609773e-11
+boundary: frames=500 max_abs_error_Nm=8.49098569e-12
+slew_conflict: frames=500 max_abs_error_Nm=7.10542736e-15
+16_rows_ill_conditioned: frames=500 max_abs_error_Nm=5.39324141e-11
+seed=602029 frames=2000 max_abs_error_Nm=5.39324141e-11 oracle_max_KKT=6.39806785e-09 max_iterations=40
+Raw        min gap -0.05266 rad   over limit  48 ms   peak stop 44.03 Nm   D3/Raw 1.0000
+ClampOnly  min gap -0.12007 rad   over limit  86 ms   peak stop 57.88 Nm   D3/Raw 0.0918
+RoboGuard  min gap +0.03729 rad   over limit   0 ms   peak stop 0.00 Nm   D3/Raw 0.0372
+Saved arm.svg
+nominal.npy 0 ms IDLE / 1 ms ACTIVE
+fault.npy 0 ms IDLE / 1 ms ACTIVE / 350 ms DEGRADED / 390 ms SAFE_DAMPING / 493 ms DEGRADED / 496 ms ACTIVE / 700 ms ESTOP / 725 ms IDLE / 726 ms ACTIVE
+Command spectrum vs nominal guarded loop, enabled segments only
+D_rel {'3': 0.7627937594479213, '10/3': 0.7476727090601352}
+Enabled seconds 0.9730000000000003 / 0.9990000000000003
+Examples: 74 quickstart ticks, 4,500 arm frames, 6 SVG curves, 2 × 1,000 adapter frames
+Source archive to wheel to fresh venv passed roboguard-1.0.0rc2-cp310-cp310-linux_x86_64.whl
+[4/7] Rebuilt and shipped WebAssembly, Python vs JavaScript physics
+shared:INFO: (Emscripten: Running sanity checks)
+cache:INFO: generating system headers: sysroot_install.stamp... (this will be cached in "<disposable-emscripten-cache>/sysroot_install.stamp" for subsequent builds)
+cache:INFO:  - ok
+cache:INFO: generating system asset: sysroot/lib/wasm32-emscripten/lto/crt1_reactor.o... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/crt1_reactor.o" for subsequent builds)
+system_libs:INFO: compiled 1 inputs in 0.06s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libGL-getprocaddr.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libGL-getprocaddr.a" for subsequent builds)
+system_libs:INFO: compiled 4 inputs in 0.11s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libal.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libal.a" for subsequent builds)
+system_libs:INFO: compiled 1 inputs in 0.06s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libhtml5.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libhtml5.a" for subsequent builds)
+system_libs:INFO: compiled 5 inputs in 0.06s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libc_optz.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libc_optz.a" for subsequent builds)
+system_libs:INFO: compiled 7 inputs in 0.08s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libstandalonewasm-nocatch.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libstandalonewasm-nocatch.a" for subsequent builds)
+system_libs:INFO: compiled 14 inputs in 0.13s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libstubs.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libstubs.a" for subsequent builds)
+system_libs:INFO: compiled 2 inputs in 0.06s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libnoexit.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libnoexit.a" for subsequent builds)
+system_libs:INFO: compiled 1 inputs in 0.06s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libc.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libc.a" for subsequent builds)
+system_libs:INFO: compiled 1046 inputs in 1.74s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libemmalloc.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libemmalloc.a" for subsequent builds)
+system_libs:INFO: compiled 2 inputs in 0.16s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libcompiler_rt.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libcompiler_rt.a" for subsequent builds)
+system_libs:INFO: compiled 183 inputs in 0.69s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libc++-noexcept.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libc++-noexcept.a" for subsequent builds)
+system_libs:INFO: compiled 56 inputs in 3.67s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libc++abi-noexcept.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libc++abi-noexcept.a" for subsequent builds)
+system_libs:INFO: compiled 17 inputs in 1.07s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm32-emscripten/lto/libsockets.a... (this will be cached in "<disposable-emscripten-cache>/sysroot/lib/wasm32-emscripten/lto/libsockets.a" for subsequent builds)
+system_libs:INFO: compiled 27 inputs in 0.29s
+cache:INFO:  - ok
+Binaryen validated the module with WebAssembly exception handling disabled.
+WASM bytes=23251 sha256=c605f37a611bf16560105fc1a7ce587535676e3818f443148c91fa39c153164a
+Frame parity 3072 frames, 41984 axis samples
+Native vs WASM { max_abs_error: 0, max_torque_error_Nm: 0 }
+Native vs original { max_abs_error: 0, max_torque_error_Nm: 0 }
+Rebuilt and packaged WASM are byte-identical.
+{"frames":4500,"samples":40500,"maximumError":2.362554596402333e-13,"sweepTrials":486}
+[5/7] Historical denominators, fingerprints and archived load metrics
+UR5e 26 [('Raw', 10, 0, 16), ('ClampOnly', 10, 0, 16), ('V1', 11, 6, 9), ('V2', 11, 8, 7)]
+Go2 32 [('Raw', 26, 0, 6), ('ClampOnly', 26, 0, 6), ('V1', 14, 12, 6), ('V2', 14, 12, 6)]
+G1 30 [('Raw', 26, 0, 4), ('ClampOnly', 26, 0, 4), ('V1', 12, 13, 5), ('V2', 12, 14, 4)]
+Traces verified=352, ratios=704, max_abs_ratio_error=0
+[6/7] Playwright (file and HTTP), graphics and copied code
+Standalone file RoboGuard.html 225099 bytes
+{"protocol":"file","width":1920,"height":1080,"languages":["en","zh-CN"],"localRequests":16,"externalRequests":0,"errorsAndWarnings":0,"recomputeTests":11,"minimumObservedWasmStepsPerChange":1826,"archivedCells":{"UR5e":104,"Go2":128,"G1":120},"jointStopAndEstopBadge":true,"cautionStates":["E-stop","No travel"],"faultRemovalPreservesTime":true,"generatorColumns":2,"generatedHocbf":[true,false]}
+{"protocol":"file","width":1366,"height":768,"languages":["en","zh-CN"],"localRequests":16,"externalRequests":0,"errorsAndWarnings":0,"recomputeTests":11,"minimumObservedWasmStepsPerChange":1826,"archivedCells":{"UR5e":104,"Go2":128,"G1":120},"jointStopAndEstopBadge":true,"cautionStates":["E-stop","No travel"],"faultRemovalPreservesTime":true,"generatorColumns":2,"generatedHocbf":[true,false]}
+{"protocol":"file","width":390,"height":844,"languages":["en","zh-CN"],"localRequests":16,"externalRequests":0,"errorsAndWarnings":0,"recomputeTests":11,"minimumObservedWasmStepsPerChange":1826,"archivedCells":{"UR5e":104,"Go2":128,"G1":120},"jointStopAndEstopBadge":true,"cautionStates":["E-stop","No travel"],"faultRemovalPreservesTime":true,"generatorColumns":2,"generatedHocbf":[true,false]}
+{"protocol":"loopback","width":1920,"height":1080,"languages":["en","zh-CN"],"localRequests":16,"externalRequests":0,"errorsAndWarnings":0,"recomputeTests":11,"minimumObservedWasmStepsPerChange":1826,"archivedCells":{"UR5e":104,"Go2":128,"G1":120},"jointStopAndEstopBadge":true,"cautionStates":["E-stop","No travel"],"faultRemovalPreservesTime":true,"generatorColumns":2,"generatedHocbf":[true,false]}
+{"protocol":"loopback","width":1366,"height":768,"languages":["en","zh-CN"],"localRequests":16,"externalRequests":0,"errorsAndWarnings":0,"recomputeTests":11,"minimumObservedWasmStepsPerChange":1826,"archivedCells":{"UR5e":104,"Go2":128,"G1":120},"jointStopAndEstopBadge":true,"cautionStates":["E-stop","No travel"],"faultRemovalPreservesTime":true,"generatorColumns":2,"generatedHocbf":[true,false]}
+{"protocol":"loopback","width":390,"height":844,"languages":["en","zh-CN"],"localRequests":16,"externalRequests":0,"errorsAndWarnings":0,"recomputeTests":11,"minimumObservedWasmStepsPerChange":1826,"archivedCells":{"UR5e":104,"Go2":128,"G1":120},"jointStopAndEstopBadge":true,"cautionStates":["E-stop","No travel"],"faultRemovalPreservesTime":true,"generatorColumns":2,"generatedHocbf":[true,false]}
+{"protocol":"file","width":1920,"height":1080,"languages":["en","zh-CN"],"localRequests":1,"externalRequests":0,"errorsAndWarnings":0,"recomputeTests":11,"minimumObservedWasmStepsPerChange":1826,"archivedCells":{"UR5e":104,"Go2":128,"G1":120},"jointStopAndEstopBadge":true,"cautionStates":["E-stop","No travel"],"faultRemovalPreservesTime":true,"generatorColumns":2,"generatedHocbf":[true,false]}
+{"protocol":"file","width":390,"height":844,"languages":["en","zh-CN"],"localRequests":1,"externalRequests":0,"errorsAndWarnings":0,"recomputeTests":11,"minimumObservedWasmStepsPerChange":1826,"archivedCells":{"UR5e":104,"Go2":128,"G1":120},"jointStopAndEstopBadge":true,"cautionStates":["E-stop","No travel"],"faultRemovalPreservesTime":true,"generatorColumns":2,"generatedHocbf":[true,false]}
+IDLE False [0. 0. 0. 0. 0. 0.]
+ACTIVE True [1.5 1.5 1.5 1.5 1.5 1.5]
+ACTIVE True [3. 3. 3. 3. 3. 3.]
+ACTIVE True [4.5 4.5 4.5 4.5 4.5 4.5]
+Generated YAML + Python: hocbf=1 frames=4 and lower limit trip passed
+Generated C++: hocbf=1 frames=20 disable=1 writes=19 period_ms=2 passed
+IDLE False [0. 0. 0. 0. 0. 0.]
+ACTIVE True [1.5 1.5 1.5 1.5 1.5 1.5]
+ACTIVE True [3. 3. 3. 3. 3. 3.]
+ACTIVE True [4.5 4.5 4.5 4.5 4.5 4.5]
+Generated YAML + Python: hocbf=0 frames=4 and lower limit trip passed
+Generated C++: hocbf=0 frames=20 disable=1 writes=19 period_ms=2 passed
+Media: 3 × 1080p, 1 mobile, 5.4 s WebP, 38 s H.264, 912 decoded frames
+Snapshot, 88 paired conditions, CI and manual Pages permissions, both quickstarts passed.
+[7/7] Sanitizer stress test, paths, credentials, web dependencies and artifacts
+seed=783112 pipeline_frames=30000 spsc_messages=100000 checks=passed
+Path controls: 8 positives and 4 negatives passed.
+Binary controls: metadata, nested and delimited paths remain protected.
+Public files=145, extra denied tokens=9, findings=0
+Reference inventory {"entries": 33718, "files": 29156, "directories": 4537, "symlinks": 25, "sha256": "ec396d7fbf35062fdb191f3b362de4beee6c36b7c706db4d2b3a1d3ea52a401c", "initial_sha256": "ec396d7fbf35062fdb191f3b362de4beee6c36b7c706db4d2b3a1d3ea52a401c", "added": 0, "removed": 0, "modified": 0}
+Release checks passed.

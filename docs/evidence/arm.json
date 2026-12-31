@@ -1,0 +1,33 @@
+{
+  "experiment": "synthetic horizontal 2R",
+  "delay_ms": 30,
+  "modes": {
+    "Raw": {
+      "min_shoulder_gap_rad": -0.052663551748423076,
+      "shoulder_over_limit_ms": 48,
+      "peak_stop_Nm": 44.03231441139985,
+      "peak_slew_Nm_s": 80065.02196273245,
+      "damage_p3": 963369.1878169442,
+      "drive_ms": 1500,
+      "D_rel_p3_vs_raw": 1.0
+    },
+    "ClampOnly": {
+      "min_shoulder_gap_rad": -0.12007115307882699,
+      "shoulder_over_limit_ms": 86,
+      "peak_stop_Nm": 57.88138173899214,
+      "peak_slew_Nm_s": 33578.293015083065,
+      "damage_p3": 88423.44967729133,
+      "drive_ms": 1500,
+      "D_rel_p3_vs_raw": 0.09178563192130369
+    },
+    "RoboGuard": {
+      "min_shoulder_gap_rad": 0.03728891827456082,
+      "shoulder_over_limit_ms": 0,
+      "peak_stop_Nm": 0.0,
+      "peak_slew_Nm_s": 1400.0,
+      "damage_p3": 35789.75904892582,
+      "drive_ms": 1499,
+      "D_rel_p3_vs_raw": 0.03715061629698547
+    }
+  }
+}

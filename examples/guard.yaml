@@ -1,0 +1,12 @@
+# Simulation profile. Each axis setting accepts a scalar or exactly dof values.
+dof: 2
+tau_max: [8, 6]
+dtau_max: [800, 600]
+q_min: [-1.25, -1.4]
+q_max: [1.25, 1.4]
+inertia: [0.45, 0.11]
+soft_ms: 10
+hard_ms: 50
+hocbf: true
+alpha1: 8
+alpha2: 8

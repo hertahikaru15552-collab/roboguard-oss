@@ -1,0 +1,8 @@
+include LICENSE THIRD_PARTY_LICENSES.md README.md README_CN.md
+include packaging/rg_build.py python/module.cpp
+include CMakeLists.txt cmake/RoboGuardConfig.cmake.in
+recursive-include cpp *.cpp *.hpp CMakeLists.txt
+recursive-include examples *.py *.yaml
+recursive-include notices *.txt
+recursive-include tests/python *.py
+recursive-include tests/oracles *.py

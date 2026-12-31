@@ -1,0 +1,61 @@
+{
+  "01-motion-lab.png": {
+    "pixels": [
+      1920,
+      1080
+    ],
+    "bytes": 592769,
+    "sha256": "43e7873b8b490d9d802703550455792b7ca9ffa305d2a9af1f61c66e4d08a7e9"
+  },
+  "02-archive.png": {
+    "pixels": [
+      1920,
+      1080
+    ],
+    "bytes": 193722,
+    "sha256": "9b75a1db953a348ea95c42f8c94535e1c804280f23ef261862e2a59c2aba59ff"
+  },
+  "03-integrate.png": {
+    "pixels": [
+      1920,
+      1080
+    ],
+    "bytes": 180945,
+    "sha256": "f8249e85a0715115fa8c30db8c699e5da15a87d374a69968650b6ab1185261cb"
+  },
+  "mobile-cn.png": {
+    "pixels": [
+      390,
+      844
+    ],
+    "bytes": 191642,
+    "sha256": "a5b360bf24a1d7214c9e85deb38f82c52c205c8f2364b9848712dcc6bd22dcdb"
+  },
+  "hero.webp": {
+    "frames": 100,
+    "milliseconds": 5400,
+    "loop": "infinite",
+    "bytes": 1772894,
+    "sha256": "69ada18d6b1ec78cc5c2db36b7c57cdc223a6d601dac3e374ad12b7307afbaca"
+  },
+  "walkthrough.mp4": {
+    "frames": 912,
+    "seconds": 38,
+    "fps": 24,
+    "audio": false,
+    "distinct_downscaled_frames": 912,
+    "container_tags": [
+      "compatible_brands",
+      "encoder",
+      "major_brand",
+      "minor_version"
+    ],
+    "bytes": 5037286,
+    "sha256": "3360939a6635311d07cf43afd78ee150021591eb5645df4134c9e3e0fe99d080"
+  },
+  "RoboGuard.html": {
+    "self_contained": true,
+    "bytes": 225099,
+    "sha256": "2f828ba89def801f5bef2ff9a3ea2e80f12df64c05be1fded2a4df0fffc5a615"
+  }
+}

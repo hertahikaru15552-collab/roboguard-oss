@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080d13">
+  <meta name="description" content="Compare a torque clamp and a second-order barrier on two delayed, independent robot arms. Runs locally in WebAssembly.">
+  <title>RoboGuard · Motion lab</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/roboguard.js"></script>
+  <script defer src="assets/archive.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="physics.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="evidence.js"></script>
+  <script defer src="integrate.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="lab" viewBox="0 0 24 24"><path d="m8 4 13 8-13 8z"/><path d="M3 5v14"/></symbol>
+    <symbol id="matrix" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="angle" viewBox="0 0 24 24"><path d="M21 19H3L14 3m1 16a12 12 0 0 0-5-10"/><circle cx="3" cy="19" r="1.5"/></symbol>
+    <symbol id="unlink" viewBox="0 0 24 24"><path d="M12 6l2-2a4.25 4.25 0 0 1 6 6l-2 2M6 12l-2 2a4.25 4.25 0 0 0 6 6l2-2M3 3l18 18M9 2v2M2 9h2m11 11v2m5-7h2"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h5l3-9 6 18 3-9h5"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6m3-4v5l4 3"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.4 7M3 4v6h6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/></symbol>
+    <symbol id="warning" viewBox="0 0 24 24"><path d="m12 3 10 17H2zM12 9v4m0 3v.4"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="#live"><img src="assets/mark.svg" alt="" width="36" height="36">RoboGuard <span class="version">V1 RC2</span></a>
+      <nav aria-label="Workspace" data-label="navigation">
+        <a href="#live"><svg><use href="#lab"/></svg><span data-t="live"></span></a>
+        <a href="#evidence"><svg><use href="#matrix"/></svg><span data-t="evidence"></span></a>
+        <a href="#integrate"><svg><use href="#code"/></svg><span data-t="integrate"></span></a>
+      </nav>
+      <div class="utilities">
+        <span class="runtime"><i></i><span data-t="runtime"></span></span>
+        <button id="language" class="ghost"><svg><use href="#globe"/></svg><span>中文</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript and WebAssembly to run the offline lab. 需要启用 JavaScript 及 WebAssembly。</noscript>
+    <section id="live" hidden>
+      <div class="headline">
+        <div>
+          <h1 id="scene-title"></h1>
+          <p id="scene-question"></p>
+        </div>
+        <div class="segments scenes" role="group" data-label="preset">
+          <button data-scene="reach"><svg><use href="#angle"/></svg><span data-t="reach"></span></button>
+          <button data-scene="link"><svg><use href="#unlink"/></svg><span data-t="link"></span></button>
+          <button data-scene="pulse"><svg><use href="#pulse"/></svg><span data-t="pulse"></span></button>
+        </div>
+      </div>
+      <div class="console">
+        <div class="toolbar">
+          <label class="delay-label" for="delay"><svg><use href="#clock"/></svg><span data-t="delay"></span><output id="delay-value" for="delay"></output></label>
+          <input id="delay" type="range" min="0" max="80" value="30" step="1" data-label="delay">
+          <div class="actions">
+            <button id="drop" class="chip"><svg><use href="#unlink"/></svg><span data-t="drop"></span><span class="unit">150 ms</span></button>
+            <button id="replay" class="chip"><svg><use href="#history"/></svg><span data-t="replay"></span></button>
+          </div>
+          <button id="hocbf" role="switch" aria-checked="true"><span>HOCBF</span><span class="switch"></span></button>
+        </div>
+        <div class="stage">
+          <article class="bay baseline">
+            <header>
+              <label class="select-wrap">
+                <span class="signal"></span>
+                <select id="baseline" data-label="baseline">
+                  <option value="clamp">ClampOnly</option><option value="raw">Raw</option>
+                </select><svg><use href="#down"/></svg>
+              </label>
+              <span class="verdict" id="left-status"></span>
+            </header>
+            <canvas id="left-world" role="img" data-label="leftWorld"></canvas>
+            <div class="callout" role="group" data-label="fullRun"><span class="scope-label" data-t="fullRun"></span><small data-t="minGap"></small><b id="left-gap"></b><small data-t="stopPeak"></small><strong id="left-peak"></strong></div>
+            <div class="bay-strip"><span id="left-state"></span><span id="left-detail"></span></div>
+          </article>
+          <article class="bay protected">
+            <header>
+              <div class="guard-name"><span class="signal"></span>RoboGuard <span id="guard-tag"></span></div>
+              <span class="verdict" id="right-status"></span>
+            </header>
+            <canvas id="right-world" role="img" data-label="rightWorld"></canvas>
+            <div class="callout" role="group" data-label="fullRun"><span class="scope-label" data-t="fullRun"></span><small data-t="minGap"></small><b id="right-gap"></b><small data-t="stopPeak"></small><strong id="right-peak"></strong></div>
+            <div class="bay-strip"><span id="right-state"></span><span id="right-detail"></span></div>
+          </article>
+        </div>
+        <div class="transport">
+          <button id="toggle" class="solid" data-label="pause"><svg><use href="#pause"/></svg></button>
+          <button id="restart" class="ghost" data-label="restart"><svg><use href="#reset"/></svg></button>
+          <span class="time"><output id="elapsed"></output><span> / 1.500 s</span></span>
+          <div class="timeline"><div id="events"></div><input id="scrub" type="range" min="0" max="1499" step="1" value="0" data-label="scrub"></div>
+          <button id="critical" class="ghost"><svg><use href="#crosshair"/></svg><span data-t="critical"></span></button>
+          <label class="speed select-wrap"><select id="speed" data-label="speed"><option value="0.125">0.125×</option><option value="0.25" selected>0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option></select><svg><use href="#down"/></svg></label>
+        </div>
+      </div>
+      <div class="charts">
+        <article><header><h2 data-t="torque"></h2><span class="unit">N·m</span><div class="values" data-label="currentTick" id="torque-values"></div></header>
+          <canvas id="torque-chart" role="img" data-label="torque"></canvas>
+        </article>
+        <article><header><h2 data-t="margin"></h2><span class="unit">rad</span><div class="values" data-label="currentTick" id="gap-values"></div></header>
+          <canvas id="gap-chart" role="img" data-label="margin"></canvas>
+        </article>
+        <article class="fatigue">
+          <header><h2 data-t="fatigue"></h2><span class="unit">p = 3</span></header>
+          <div class="ratio-group"><strong id="ratio"></strong><span id="ratio-note"></span></div>
+          <div id="bars"></div>
+        </article>
+      </div>
+      <details class="notes">
+        <summary><svg><use href="#info"/></svg><span data-t="aboutLab"></span><svg><use href="#down"/></svg></summary>
+        <div class="explanation"><p id="model-note"></p><p data-t="barrierNote"></p><p data-t="damageNote"></p><p id="fault-note"></p></div>
+      </details>
+    </section>
+    <section id="evidence" hidden>
+      <div class="headline">
+        <div><h1 data-t="archiveTitle"></h1><p data-t="archiveNote"></p></div>
+        <div id="model-switch" class="segments" role="group" data-label="robot">
+          <button data-model="UR5e">UR5e</button><button data-model="Go2">Go2</button><button data-model="G1">G1</button>
+        </div>
+      </div>
+      <div id="archive-content"></div>
+    </section>
+    <section id="integrate" hidden>
+      <div class="headline">
+        <div><h1 data-t="integrateTitle"></h1><p data-t="integrateNote"></p></div>
+        <button id="restore" class="chip"><svg><use href="#reset"/></svg><span data-t="restore"></span></button>
+      </div>
+      <div class="generator">
+        <div class="input-panel paper">
+          <h2 data-t="profile"></h2>
+          <form id="parameters" novalidate></form>
+          <p id="validation" role="alert"></p>
+          <p class="hint" data-t="configHint"></p>
+        </div>
+        <div class="outputs">
+          <article class="editor paper"><header><h2><span class="file-dot"></span>guard.yaml</h2><button data-copy="yaml" class="chip"><svg><use href="#copy"/></svg><span data-t="copy"></span></button></header>
+            <pre><code id="yaml"></code></pre>
+          </article>
+          <article class="editor paper"><header>
+            <div class="segments small"><button data-lang="python">Python</button><button data-lang="cpp">C++20</button></div>
+            <button data-copy="snippet" class="chip"><svg><use href="#copy"/></svg><span data-t="copy"></span></button>
+          </header><pre><code id="snippet"></code></pre>
+          <p id="snippet-hint" class="hint"></p></article>
+        </div>
+      </div>
+      <div id="copy-status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>RoboGuard &nbsp; / &nbsp; C++20 · Python · WebAssembly</span><span data-t="disclaimer"></span></footer>
+</body>
+</html>

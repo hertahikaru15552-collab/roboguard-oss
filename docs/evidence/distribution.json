@@ -1,0 +1,18 @@
+{
+  "sdist": "roboguard-1.0.0rc2.tar.gz",
+  "wheel": "roboguard-1.0.0rc2-cp310-cp310-linux_x86_64.whl",
+  "version": "1.0.0rc2",
+  "wheel_requires": [
+    "numpy>=1.22",
+    "PyYAML>=6.0",
+    "pytest>=7; extra == \"test\"",
+    "scipy>=1.9; extra == \"test\""
+  ],
+  "neutral_archive_owners": true,
+  "fresh_install": true,
+  "initialization_and_active_step": true,
+  "included_notices": [
+    "LICENSE",
+    "notices/pybind11.txt"
+  ]
+}
